@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Be My Valentine?</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #ffe6e6; 
+            font-family: 'Arial', sans-serif;
+            text-align: center;
+        }
+
+        #container {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        img {
+            width: 250px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            color: #d63384;
+            margin-bottom: 30px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            align-items: center;
+        }
+
+        button {
+            padding: 15px 25px;
+            font-size: 18px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        #yesBtn {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        #noBtn {
+            background-color: #f44336;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="container">
+        <img id="displayImg" src="https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExYmtqMzJjemx6eWk0dGFhMmlqZXptcjEzejBmbWw3MGYwYnlwZ3RjeiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/901mxGLGQN2PyCQpoc/giphy.gif" alt="Cute Panda">
+        
+        <h1 id="question">Will you be my Valentine?</h1>
+
+        <div class="buttons">
+            <button id="yesBtn" onclick="celebrate()">Yes</button>
+            <button id="noBtn" onclick="handleNo()">No</button>
+        </div>
+    </div>
+
+    <script>
+        let noCount = 0;
+        const phrases = [
+            "Are you sure?",
+            "Really sure??",
+            "Hmmm think again",
+            "HALOOOO???",
+            "Nevem ce mas izbiro.....",
+            "Se zadnic uprasam",
+            "Zdej pa res zadnic",
+            "Ok, zadnic res",
+            "PROSIMMMMMMMM?",
+            "think again pleaseeeeee",
+            "no more no's please",
+            ":("
+        ];
+
+        function handleNo() {
+            const noBtn = document.getElementById('noBtn');
+            const yesBtn = document.getElementById('yesBtn');
+            const question = document.getElementById('question');
+
+            question.innerText = phrases[Math.min(noCount, phrases.length - 1)];
+            noCount++;
+
+            const newSize = 18 + (noCount * 10); 
+            noBtn.style.fontSize = newSize + "px";
+            noBtn.style.padding = (15 + noCount * 5) + "px " + (25 + noCount * 5) + "px";
+        }
+
+        function celebrate() {
+            const container = document.getElementById('container');
+            container.innerHTML = `
+                <img src="https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExMm5jajczdHl0cDl2MTEwZ2Vodzc0bHkxcjhuZWVqb2hyNXJ5a3UwdiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/1FkCqpyObTuo0/giphy.gif">
+                <h1 style="color: #d63384;">Hihi! <3 </h1>
+            `;
+        }
+    </script>
+</body>
+</html>
